@@ -1,6 +1,15 @@
+import DefaultLayout from "interface/DefaultLayout";
+
 function Home() {
   return (
-    <h1>Debrinha eu te amo ❤️, se você me ama também dá uma risadinha.</h1>
+    <DefaultLayout metadata={{
+      description: "Menos ruído, mais fundamentos: um lugar para inteligência coletiva dos investidores."
+    }}
+    >
+      <h1>
+        Menos ruído, mais fundamentos: um lugar para inteligência coletiva dos investidores.
+      </h1>
+    </DefaultLayout>
   );
 }
 
