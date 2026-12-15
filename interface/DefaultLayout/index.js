@@ -1,12 +1,23 @@
 import Head from "next/head";
 import { PageLayout, Header, Text } from "@primer/react";
+import styles from "./index.module.css";
 
-export default function DefaultLayout({ children, metadata = {} }) {
+const contentWidthClasses = {
+  small: styles.smallContent,
+};
+
+export default function DefaultLayout({
+  children,
+  metadata = {},
+  contentWidth,
+}) {
+  const extraContentClassName = contentWidthClasses[contentWidth];
+
   return (
     <>
       <Head>
         <title>
-          {metadata.title ? `${metadata.title} · FinTab` : 'FinTab'}
+          {metadata.title ? `${metadata.title} · FinTab` : "FinTab"}
         </title>
 
         {metadata.description && (
@@ -27,7 +38,10 @@ export default function DefaultLayout({ children, metadata = {} }) {
       </Header>
 
       <PageLayout>
-        <PageLayout.Content>
+        <PageLayout.Content
+          width={contentWidth}
+          className={extraContentClassName}
+        >
           {children}
         </PageLayout.Content>
         <PageLayout.Footer divider="line">

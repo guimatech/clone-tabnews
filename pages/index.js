@@ -2,12 +2,15 @@ import DefaultLayout from "interface/DefaultLayout";
 
 function Home() {
   return (
-    <DefaultLayout metadata={{
-      description: "Menos ruído, mais fundamentos: um lugar para inteligência coletiva dos investidores."
-    }}
+    <DefaultLayout
+      metadata={{
+        description:
+          "Menos ruído, mais fundamentos: um lugar para inteligência coletiva dos investidores.",
+      }}
     >
       <h1>
-        Menos ruído, mais fundamentos: um lugar para inteligência coletiva dos investidores.
+        Menos ruído, mais fundamentos: um lugar para inteligência coletiva dos
+        investidores.
       </h1>
     </DefaultLayout>
   );
