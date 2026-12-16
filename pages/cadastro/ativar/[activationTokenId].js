@@ -31,8 +31,8 @@ export default function ActivateUserPage() {
           setActivationStatus('success');
           return;
         }
-
-        setErrorMessage(`${activationResponseBody.message} ${activationResponseBody.code}`);
+        
+        setErrorMessage(`${activationResponseBody.message} ${activationResponseBody.action}`);
         setActivationStatus('failure');
       } catch (error) {
         setErrorMessage('Houve uma falha de conexão com o servidor. Tente novamente mais tarde.');
