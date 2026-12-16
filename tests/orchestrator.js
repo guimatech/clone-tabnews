@@ -23,7 +23,7 @@ async function waitForAllServices() {
     async function fetchStatusPage() {
       const response = await fetch(`${webserver.origin}/api/v1/status`);
 
-      if (!response.ok) {
+      if (response.status !== 200) {
         throw new Error(`Unexpected status code: ${response.status}`);
       }
     }
@@ -38,7 +38,7 @@ async function waitForAllServices() {
     async function fetchEmailPage() {
       const response = await fetch(emailHttpUrl);
 
-      if (!response.ok) {
+      if (response.status !== 200) {
         throw new Error(`Unexpected status code: ${response.status}`);
       }
     }
