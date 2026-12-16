@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 export default function ActivateUserPage() {
   const router = useRouter();
   const activationTokenId = router.query.activationTokenId;
-  const [activationStatus, setActivationStatus] = useState('loading');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [activationStatus, setActivationStatus] = useState("loading");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (!activationTokenId) {
@@ -28,15 +28,19 @@ export default function ActivateUserPage() {
         const activationResponseBody = await response.json();
 
         if (response.status == 200) {
-          setActivationStatus('success');
+          setActivationStatus("success");
           return;
         }
-        
-        setErrorMessage(`${activationResponseBody.message} ${activationResponseBody.action}`);
-        setActivationStatus('failure');
-      } catch (error) {
-        setErrorMessage('Houve uma falha de conexão com o servidor. Tente novamente mais tarde.');
-        setActivationStatus('failure');
+
+        setErrorMessage(
+          `${activationResponseBody.message} ${activationResponseBody.action}`,
+        );
+        setActivationStatus("failure");
+      } catch {
+        setErrorMessage(
+          "Houve uma falha de conexão com o servidor. Tente novamente mais tarde.",
+        );
+        setActivationStatus("failure");
       }
     }
   }, [activationTokenId]);
@@ -58,7 +62,8 @@ export default function ActivateUserPage() {
         <Banner variant="success">
           <Banner.Title>Cadastro ativado com sucesso!</Banner.Title>
           <Banner.Description>
-            Sua conta está ativa e você já pode <a href="/login">fazer login</a>.
+            Sua conta está ativa e você já pode <a href="/login">fazer login</a>
+            .
           </Banner.Description>
         </Banner>
       )}
@@ -66,9 +71,7 @@ export default function ActivateUserPage() {
       {activationStatus === "failure" && (
         <Banner variant="critical">
           <Banner.Title>Não foi possível ativar seu cadastro.</Banner.Title>
-          <Banner.Description>
-            {errorMessage}
-          </Banner.Description>
+          <Banner.Description>{errorMessage}</Banner.Description>
         </Banner>
       )}
     </DefaultLayout>
